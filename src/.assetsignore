@@ -1,0 +1,2 @@
+# Không đưa lên Cloudflare (chỉ dùng cho Apache/cPanel)
+.htaccess

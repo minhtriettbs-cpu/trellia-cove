@@ -1,0 +1,108 @@
+@import "./fonts.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-cream-50 font-sans text-[16px] leading-[1.75] text-ink antialiased;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-semibold leading-[1.12] text-moss-900;
+    font-variant-numeric: lining-nums;
+  }
+  .font-serif {
+    font-variant-numeric: lining-nums;
+  }
+  :focus-visible {
+    outline: 2px solid #a8864f;
+    outline-offset: 3px;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-7 text-[13px] font-semibold uppercase tracking-[0.16em] transition duration-300;
+  }
+  .btn-gold {
+    @apply btn bg-gold-500 text-moss-950 shadow-[0_10px_30px_-12px_rgba(168,134,79,.8)] hover:bg-gold-400;
+  }
+  .btn-moss {
+    @apply btn bg-moss-900 text-cream-50 hover:bg-moss-800;
+  }
+  .btn-ghost-light {
+    @apply btn border border-cream-50/70 text-cream-50 hover:bg-cream-50 hover:text-moss-900;
+  }
+  .btn-ghost-dark {
+    @apply btn border border-moss-900/40 text-moss-900 hover:border-moss-900 hover:bg-moss-900 hover:text-cream-50;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-gold-700 sm:tracking-luxe;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-current;
+  }
+  .h2 {
+    @apply text-[34px] md:text-[48px];
+  }
+  .section {
+    @apply py-20 md:py-28;
+  }
+  .card {
+    @apply rounded-[22px] border border-cream-200 bg-white/70 shadow-[0_20px_50px_-30px_rgba(31,43,34,.35)];
+  }
+  .field {
+    @apply mt-1.5 block w-full rounded-xl border border-moss-900/15 bg-white px-4 py-3 text-[16px] text-ink placeholder:text-ink-soft/60 focus:border-gold-600 focus:outline-none focus:ring-2 focus:ring-gold-500/30;
+  }
+  .label {
+    @apply block text-sm font-medium text-moss-900;
+  }
+  .thumb {
+    @apply block w-full overflow-hidden rounded-2xl;
+  }
+  .thumb img {
+    @apply transition duration-700 hover:scale-[1.04];
+  }
+}
+
+/* Hiệu ứng hiện dần khi cuộn (chỉ khi có JS) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
