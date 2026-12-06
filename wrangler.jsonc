@@ -12,5 +12,10 @@
     "not_found_handling": "404-page"
   },
   "workers_dev": true,
-  "preview_urls": false
+  "preview_urls": false,
+  // Tên miền chính thức (zone trelliavn.com trên Cloudflare); Cloudflare tự tạo DNS + SSL
+  "routes": [
+    { "pattern": "trelliavn.com", "custom_domain": true },
+    { "pattern": "www.trelliavn.com", "custom_domain": true }
+  ]
 }
