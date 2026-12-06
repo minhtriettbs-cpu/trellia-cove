@@ -23,17 +23,27 @@ async function resolve(urlPath) {
     await stat(p);
     return p;
   } catch {
-    return null;
+    // Giống Cloudflare: /gioi-thieu → gioi-thieu.html
+    try {
+      await stat(p + ".html");
+      return p + ".html";
+    } catch {
+      return null;
+    }
   }
 }
 
 http
   .createServer(async (req, res) => {
     const url = new URL(req.url, "http://x");
-    // Giống Apache DirectorySlash: /tin-tuc → /tin-tuc/
+    // Thư mục thật thì thêm "/" cuối (vd: /assets → /assets/); trang .html không đuôi giữ nguyên
     if (!path.extname(url.pathname) && !url.pathname.endsWith("/")) {
-      res.writeHead(301, { Location: url.pathname + "/" + url.search });
-      return res.end();
+      try {
+        if ((await stat(path.join(ROOT, decodeURIComponent(url.pathname)))).isDirectory()) {
+          res.writeHead(301, { Location: url.pathname + "/" + url.search });
+          return res.end();
+        }
+      } catch {}
     }
     let file = await resolve(url.pathname);
     let status = 200;
