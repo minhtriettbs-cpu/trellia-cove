@@ -5,10 +5,10 @@ export default {
     container: { center: true, padding: { DEFAULT: "1rem", sm: "1.5rem", lg: "2rem" }, screens: { "2xl": "1240px" } },
     extend: {
       colors: {
-        moss: { 950: "#151E17", 900: "#1F2B22", 800: "#2A3A2E", 700: "#3A4D3F", 100: "#E4E9E1", 50: "#F0F2EC" },
-        gold: { 300: "#E3CFA6", 400: "#D2B888", 500: "#C2A271", 600: "#A8864F", 700: "#86683A", 800: "#6E5430" },
-        cream: { 50: "#FBF8F3", 100: "#F5EFE5", 200: "#EBE2D3" },
-        ink: { DEFAULT: "#2A2A28", soft: "#55534E" },
+        moss: { 950: "#062B19", 900: "#0C3F26", 800: "#125735", 700: "#1E6B46", 100: "#E3EDE6", 50: "#EFF5F0" },
+        gold: { 300: "#E4CFA8", 400: "#D1B07C", 500: "#BC955D", 600: "#A37B4A", 700: "#7F5E35", 800: "#634929" },
+        cream: { 50: "#FAF7F1", 100: "#F3EDE2", 200: "#E6DCCB" },
+        ink: { DEFAULT: "#1F2A24", soft: "#4E5A53" },
         zalo: "#0068FF",
       },
       fontFamily: {

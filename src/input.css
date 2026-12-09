@@ -34,10 +34,10 @@
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-7 text-[13px] font-semibold uppercase tracking-[0.16em] transition duration-300;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-none px-7 text-[12.5px] font-semibold uppercase tracking-[0.2em] transition duration-300;
   }
   .btn-gold {
-    @apply btn bg-gold-500 text-moss-950 shadow-[0_10px_30px_-12px_rgba(168,134,79,.8)] hover:bg-gold-400;
+    @apply btn bg-gold-500 text-moss-950 hover:bg-gold-400;
   }
   .btn-moss {
     @apply btn bg-moss-900 text-cream-50 hover:bg-moss-800;
@@ -51,9 +51,12 @@
   .eyebrow {
     @apply inline-flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-gold-700 sm:tracking-luxe;
   }
-  .eyebrow::before {
+  .eyebrow .num {
+    @apply font-serif text-[22px] font-semibold not-italic tracking-normal text-gold-600;
+  }
+  .eyebrow .num::after {
     content: "";
-    @apply h-px w-8 bg-current;
+    @apply ml-3 inline-block h-px w-10 align-middle bg-gold-500/70;
   }
   .h2 {
     @apply text-[34px] md:text-[48px];
@@ -62,20 +65,93 @@
     @apply py-20 md:py-28;
   }
   .card {
-    @apply rounded-[22px] border border-cream-200 bg-white/70 shadow-[0_20px_50px_-30px_rgba(31,43,34,.35)];
+    @apply border border-cream-200 bg-white;
   }
   .field {
-    @apply mt-1.5 block w-full rounded-xl border border-moss-900/15 bg-white px-4 py-3 text-[16px] text-ink placeholder:text-ink-soft/60 focus:border-gold-600 focus:outline-none focus:ring-2 focus:ring-gold-500/30;
+    @apply mt-1.5 block w-full rounded-none border border-moss-900/15 bg-white px-4 py-3 text-[16px] text-ink placeholder:text-ink-soft/60 focus:border-gold-600 focus:outline-none focus:ring-2 focus:ring-gold-500/30;
   }
   .label {
     @apply block text-sm font-medium text-moss-900;
   }
   .thumb {
-    @apply block w-full overflow-hidden rounded-2xl;
+    @apply block w-full overflow-hidden;
   }
   .thumb img {
     @apply transition duration-700 hover:scale-[1.04];
   }
+  .arch {
+    @apply overflow-hidden rounded-t-[999px];
+  }
+  .frame {
+    @apply relative;
+  }
+  .frame::before {
+    content: "";
+    @apply pointer-events-none absolute -inset-3 border border-gold-500/50;
+  }
+
+  /* Hoa văn: hai gạch mảnh + hình thoi */
+  .ornament {
+    @apply flex items-center justify-center gap-3 text-gold-500;
+  }
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    @apply h-px w-12 bg-current opacity-60;
+  }
+  .ornament span {
+    @apply block h-2 w-2 rotate-45 border border-current;
+  }
+  /* Phủ nhẹ khi rê chuột lên ảnh */
+  .thumb {
+    @apply relative;
+  }
+  .thumb::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0 bg-gradient-to-t from-moss-950/35 to-transparent opacity-0 transition duration-500;
+  }
+  .thumb:hover::after {
+    @apply opacity-100;
+  }
+  /* Gợi ý cuộn ở hero */
+  .scroll-cue span {
+    @apply relative block h-10 w-px overflow-hidden bg-moss-900/15;
+  }
+  .scroll-cue span::after {
+    content: "";
+    @apply absolute inset-x-0 top-0 h-1/2 bg-gold-600;
+    animation: cue 2.2s ease-in-out infinite;
+  }
+  .rule {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-gold-500/60 to-transparent;
+  }
+}
+
+/* Header thu gọn khi cuộn */
+#header > div {
+  transition: height 0.4s ease;
+}
+#header.is-scrolled > div {
+  height: 64px;
+}
+::selection {
+  background: #e4cfa8;
+  color: #062b19;
+}
+/* Ảnh hero phóng chậm khi tải trang */
+.kenburns {
+  animation: kenburns 14s ease-out both;
+}
+@keyframes kenburns {
+  from { transform: scale(1.1); }
+  to { transform: scale(1); }
+}
+@keyframes cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+.parallax {
+  will-change: transform;
 }
 
 /* Hiệu ứng hiện dần khi cuộn (chỉ khi có JS) */

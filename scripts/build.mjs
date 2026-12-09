@@ -108,8 +108,12 @@ await sharp(Buffer.from(iconSvg)).resize(180, 180).png().toFile(`${DIST}/apple-t
 await sharp(Buffer.from(iconSvg)).resize(48, 48).png().toFile(`${DIST}/favicon.ico.png`);
 await cp(`${DIST}/favicon.ico.png`, `${DIST}/favicon.ico`);
 await rm(`${DIST}/favicon.ico.png`);
+// Ảnh chia sẻ: ảnh nhà phố + dải tối phía dưới + logo Trellia Cove trắng
+const ogShade = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0.45" stop-color="#062B19" stop-opacity="0"/><stop offset="1" stop-color="#062B19" stop-opacity="0.85"/></linearGradient></defs><rect width="1200" height="630" fill="url(#g)"/></svg>`);
+const ogLogo = await sharp("src/assets/img/logo/trellia-cove-white.png").resize({ height: 44 }).toBuffer();
 await sharp(".cache/raw/nha-pho-3.jpg")
   .resize(1200, 630, { fit: "cover", position: "centre" })
+  .composite([{ input: ogShade }, { input: ogLogo, left: 60, top: 540 }])
   .jpeg({ quality: 82, mozjpeg: true })
   .toFile(`${DIST}/assets/img/og-trellia-cove.jpg`);
 

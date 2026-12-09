@@ -45,20 +45,34 @@
     return close;
   }
 
-  /* ---------- Header trong suốt → nền kem khi cuộn ---------- */
+  /* ---------- Header: thu gọn và đổ bóng khi cuộn ---------- */
   var header = $("#header");
   function onScroll() {
     var solid = window.scrollY > 40;
-    header.classList.toggle("bg-cream-50/95", solid);
-    header.classList.toggle("shadow-[0_8px_30px_-18px_rgba(0,0,0,.35)]", solid);
-    header.classList.toggle("backdrop-blur", solid);
-    $$(".logo-main, .hotline, .menu-btn, .nav-links", header).forEach(function (n) {
-      n.classList.toggle("!text-moss-900", solid);
-    });
-    $(".logo-sub", header).classList.toggle("!text-gold-700", solid);
+    header.classList.toggle("shadow-[0_10px_30px_-20px_rgba(6,43,25,.45)]", solid);
+    header.classList.toggle("is-scrolled", solid);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+
+  /* ---------- Parallax nhẹ cho ảnh nền ---------- */
+  var plx = $(".parallax");
+  if (plx.length && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    var ticking = false;
+    var movePlx = function () {
+      ticking = false;
+      var vh = window.innerHeight;
+      plx.forEach(function (im) {
+        var r = im.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var p = (r.top + r.height / 2 - vh / 2) / (vh + r.height);
+        im.style.transform = "translate3d(0," + (p * -18).toFixed(2) + "%,0)";
+      });
+    };
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(movePlx); } }, { passive: true });
+    movePlx();
+  }
 
   /* ---------- Menu di động ---------- */
   var drawer = $("#drawer"), menuBtn = $("#menu-btn"), closeDrawer = null;
@@ -157,12 +171,12 @@
   /* ---------- Gửi form khách hàng ---------- */
   function success(form, msg) {
     form.innerHTML =
-      '<div class="rounded-2xl bg-moss-50 p-6 text-center" role="status">' +
+      '<div class="border border-gold-500/40 bg-moss-50 p-6 text-center" role="status">' +
       '<p class="font-serif text-[28px] text-moss-900">Cảm ơn quý khách!</p>' +
       '<p class="mt-2 text-[15px] text-ink-soft">' + msg + "</p>" +
       '<div class="mt-5 flex flex-wrap justify-center gap-3">' +
       '<a class="btn-gold" href="tel:' + CFG.phone + '">Gọi ' + CFG.phoneDisplay + "</a>" +
-      '<a class="btn bg-zalo text-white" target="_blank" rel="noopener" href="' + CFG.zalo + '">Chat Zalo</a></div></div>';
+      '<a class="btn bg-zalo text-white" target="_blank" rel="noopener" href="' + CFG.zalo + '">Nhắn Zalo</a></div></div>';
   }
   $$(".lead-form").forEach(function (form) {
     var busy = false;
